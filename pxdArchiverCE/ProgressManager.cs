@@ -33,7 +33,7 @@ namespace pxdArchiverCE
 
         public void SetDescriptionText(string description)
         {
-            ProgressDialog.SetDescription(description);
+            ProgressDialog?.SetDescription(description);
         }
 
 
