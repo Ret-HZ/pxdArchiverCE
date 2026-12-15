@@ -764,7 +764,9 @@ namespace pxdArchiverCE
 
                 SaveFileDialog saveFileDialog = new SaveFileDialog()
                 {
-                    Filter = $"{nodeExtension.ToUpper().Substring(1)} File (*{nodeExtension})|*{nodeExtension}|" + "All types (*.*)|*.*",
+                    Filter = string.IsNullOrEmpty(nodeExtension)
+                        ? "All types (*.*)|*.*"
+                        : $"{nodeExtension.ToUpper().Substring(1)} File (*{nodeExtension})|*{nodeExtension}|" + "All types (*.*)|*.*",
                     FileName = node.Name,
 
                 };
