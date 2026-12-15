@@ -40,10 +40,36 @@ namespace pxdArchiverCE
 
             if (!File.Exists(PATH_APPDATA_SETTINGS))
             {
-                var stream = Util.GetEmbeddedFile("SettingsTemplate.ini");
-                File.WriteAllBytes(PATH_APPDATA_SETTINGS, stream.ToArray());
+                CreateSettingsFile();
             }
 
+            try
+            {
+                ReadSettings();
+            }
+            // Settings are invalid/broken. Regenerate file and try again.
+            catch (Exception ex)
+            {
+                CreateSettingsFile();
+                ReadSettings();
+            }
+        }
+
+
+        /// <summary>
+        /// Remove temporary files and folders.
+        /// </summary>
+        internal static void Cleanup()
+        {
+            Directory.Delete(PATH_APPDATA_SESSION, true);
+        }
+
+
+        /// <summary>
+        /// Read the settings file.
+        /// </summary>
+        internal static void ReadSettings()
+        {
             FileIniDataParser iniParser = new FileIniDataParser();
             IniData settings = iniParser.ReadFile(PATH_APPDATA_SETTINGS);
 
@@ -61,8 +87,8 @@ namespace pxdArchiverCE
             // Read options added on version 3
             if (fileIniVersion >= 3)
             {
-                WindowHeight = int.Parse(settings["GUI"]["WindowHeight"]);
-                WindowWidth = int.Parse(settings["GUI"]["WindowWidth"]);
+                WindowHeight = int.TryParse(settings["GUI"]["WindowHeight"], out int height) && height > 0 ? height : 800;
+                WindowWidth = int.TryParse(settings["GUI"]["WindowWidth"], out int width) && width > 0 ? width : 1400;
             }
 
             // Update to latest template
@@ -71,15 +97,6 @@ namespace pxdArchiverCE
                 CreateSettingsFile();
                 SaveSettings();
             }
-        }
-
-
-        /// <summary>
-        /// Remove temporary files and folders.
-        /// </summary>
-        internal static void Cleanup()
-        {
-            Directory.Delete(PATH_APPDATA_SESSION, true);
         }
 
 
