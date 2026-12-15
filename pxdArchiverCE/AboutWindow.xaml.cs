@@ -8,7 +8,7 @@ namespace pxdArchiverCE
     /// </summary>
     public partial class AboutWindow : Window
     {
-        string Copyright = "(C) 2024,2025 Ret-HZ";
+        string Copyright = "(C) 2024,2026 Ret-HZ";
 
         public AboutWindow()
         {
