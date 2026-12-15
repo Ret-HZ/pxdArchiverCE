@@ -14,6 +14,12 @@ namespace pxdArchiverCE.Controls
         private static extern void CallEndDragging(DataGrid dataGrid);
 
 
+        internal void EndSelectionDrag()
+        {
+            CallEndDragging(this);
+        }
+
+
         // DataGrid.OnMouseMove() handles the click-drag cell selection
         protected override void OnMouseMove(MouseEventArgs e)
         {

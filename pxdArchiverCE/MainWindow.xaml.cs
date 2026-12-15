@@ -1938,6 +1938,7 @@ namespace pxdArchiverCE
                         ProgressManager = new ProgressManager(fileDescriptors.Count);
                         ProgressManager.PrepareWindowText($"Extracting {fileDescriptors.Count} files", $"Extracting {fileDescriptors.Count} files ({Util.FormatBytes(totalSelectionSize)})");
 
+                        datagrid_ParContents.EndSelectionDrag();
                         VirtualFileDataObject.DoDragDrop(datagrid_ParContents, virtualFileDataObject, DragDropEffects.Copy);
                     }
 
